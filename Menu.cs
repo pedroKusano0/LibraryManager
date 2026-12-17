@@ -36,6 +36,7 @@ public class Menu
             return;
         }
     }
+
     public void BookManage()
     {
         Console.WriteLine("=========================");
@@ -117,6 +118,7 @@ public class Menu
         library.AddBook(book);
         Console.WriteLine("Book registered successfully.");
     }
+
     public void ReaderManage()
     {
         Console.WriteLine("===========================");
@@ -132,5 +134,42 @@ public class Menu
         {
             Console.WriteLine("Invalid option. Please select a valid option: ");
         }
+        if (option == 1)
+        {
+            
+        }
+    }
+    public void NewReader()
+    {
+        Console.WriteLine("=============================");
+        Console.WriteLine("     REGISTER NEW READER     ");
+        Console.WriteLine("=============================");
+        string name;
+        while (true)
+        {
+            Console.Write("Enter the name of the reader: ");
+            name = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Invalid name. Please try again.");
+                continue;
+            }
+            break;
+        }   
+        int age;
+        while (true)
+        {
+            Console.Write("Enter the age of the reader: ");
+            if (!int.TryParse(Console.ReadLine(), out age) || age < 1 || age > 120)
+            {
+                Console.WriteLine("Invalid age. Please try again.");
+                continue;
+            }
+            break;
+        }
+
+        Reader reader = new Reader(name, age);
+        library.AddReader(reader);
+        Console.WriteLine("Reader registered successfully.");
     }
 }
