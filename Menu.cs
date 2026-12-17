@@ -17,7 +17,7 @@ public class Menu
             Console.WriteLine("1- Books");
             Console.WriteLine("2- Readers");
             Console.WriteLine("3- Exit");
-            Console.Write("Select an option to manage: ");
+            Console.Write("Select an option: ");
 
             int option;
             while (!int.TryParse(Console.ReadLine(), out option) ||
@@ -220,7 +220,7 @@ public class Menu
         Console.WriteLine("===========================");
         Console.WriteLine("1- Register new reader");
         Console.WriteLine("2- Manager readers");
-        Console.WriteLine("3- Exit");
+        Console.WriteLine("3- Go back to the menu");
         Console.Write("Select an option: ");
 
         int option;
