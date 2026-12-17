@@ -77,7 +77,7 @@ public class Menu
             }
             else if (option == 4)
             {
-
+                
             }
             else if (option == 5)
             {   
@@ -212,7 +212,64 @@ public class Menu
             Console.WriteLine("Unable to process the loan.");
         }
     }
+    public void ReturnBook()
+    {
+        Console.WriteLine("=====================");
+        Console.WriteLine("     RETURN BOOK     ");
+        Console.WriteLine("=====================");
 
+        Console.WriteLine("Active loans: ");
+        library.ListLoans();
+
+        int loanId;
+
+        while (true)
+        {
+            Console.WriteLine("Enter the id of the loan to be returned: ");
+            if (!int.TryParse(Console.ReadLine(), out loanId) || loanId < 1)
+            {
+                Console.WriteLine("Invalid ID. Try again.");
+                continue;
+            }
+
+            break;
+        }
+
+        Loan? loan = library.FindLoanById(loanId);
+        if (loan == null)
+        {
+            Console.WriteLine("Loan not found.");
+            return;
+        }
+        Console.WriteLine("Loan selected informations: ");
+        Console.WriteLine($"Loan id: {loan.LoanId}");
+        Console.WriteLine($"Book name: {loan.Book.BookName}");
+        Console.WriteLine($"Reader name: {loan.Reader.ReaderName}");
+        
+        string answer;
+        while(true)
+        {
+            Console.WriteLine("\nAre you sure you want to return this book and delete this loan? (y/n)");
+            answer = Console.ReadLine()?.ToLower();
+            if (string.IsNullOrWhiteSpace(answer) || (answer != "y" && answer != "n"))
+            {
+                Console.WriteLine("Invalid option. Try again.");
+                continue;
+            }
+            break;
+        }
+        if (answer == "y")
+        {
+            library.RemoveLoan(loanId);
+            Console.WriteLine("Book returned successfully.");
+            return;
+        }
+        else
+        {
+            Console.WriteLine("Operation cancelled.");
+            return;
+        }
+    }
     public void ReaderManage()
     {
         while (true)
