@@ -1,3 +1,2 @@
-﻿Menu menu = new Menu();
-
-menu.DisplayMenu();
+﻿Library library = new Library();
+Menu menu = new Menu(library);
