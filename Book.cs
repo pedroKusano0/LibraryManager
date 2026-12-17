@@ -1,9 +1,12 @@
 public class Book
 {
+    private static int nextId = 1;
+
     public string BookName { get; private set; }
     public string BookAuthor { get; private set;}
     public int BookYear { get; private set; }
     public bool IsAvailable { get; private set; } = true;
+    public int BookId { get; private set; }
 
     public Book(string name, string author, int year)
     {
@@ -23,5 +26,6 @@ public class Book
         this.BookName = name;
         this.BookAuthor = author;
         this.BookYear = year;
+        this.BookId = nextId++;
     }
 }
