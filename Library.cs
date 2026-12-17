@@ -6,4 +6,25 @@ public class Library
     {
         books.Add(book);
     }
+    public void ListBooks()
+    {
+        if (books.Count == 0)
+        {
+            Console.WriteLine("There is no registered books.");
+        }
+        else 
+        {
+            Console.WriteLine("==========================");
+            Console.WriteLine("     REGISTERED BOOKS     ");
+            Console.WriteLine("==========================");
+            foreach (Book book in books)
+            {
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine($"Name: {book.BookName}");
+                Console.WriteLine($"Author: {book.BookAuthor}");
+                Console.WriteLine($"Year: {book.BookYear}");
+                Console.WriteLine($"Is available? {book.IsAvailable}");
+            }
+        }
+    }
 }
