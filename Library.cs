@@ -21,6 +21,7 @@ public class Library
             {
                 Console.WriteLine("---------------------------------");
                 Console.WriteLine($"Name: {book.BookName}");
+                Console.WriteLine($"Id: {book.BookId}");
                 Console.WriteLine($"Author: {book.BookAuthor}");
                 Console.WriteLine($"Year: {book.BookYear}");
                 Console.WriteLine($"Is available? {book.IsAvailable}");
