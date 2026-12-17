@@ -1,5 +1,10 @@
 public class Menu
 {
+    private Library library;
+    public Menu(Library library)
+    {
+        this.library = library;
+    }
     public void DisplayMenu()
     {
         Console.WriteLine("=========================");
@@ -46,6 +51,54 @@ public class Menu
         {
             Console.Write("Invalid option. Please select a valid option: ");
         }
+        if (option == 1)
+        {
+            NewBook();
+        }
+    }
+    public void NewBook()
+    {
+        Console.WriteLine("===========================");
+        Console.WriteLine("     REGISTER NEW BOOK     ");
+        Console.WriteLine("===========================");
+        string name;
+        while (true)
+        {
+            Console.Write("Enter the name of the book: ");
+            name = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Invalid name. Please try again.");
+                continue;
+            }
+            break;
+        }
+        string author;
+        while (true)
+        {
+            Console.Write("Enter the name of the book's author: ");
+            author = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(author))
+            {
+                Console.WriteLine("Invalid name. Please try again.");
+                continue;
+            }
+            break;
+        }
+        int year;
+        while (true)
+        {
+            Console.WriteLine("Enter the year of the book");
+            if (!int.TryParse(Console.ReadLine(), out year) || year < 1 || year > 2027)
+            {
+                Console.WriteLine("Invalid year. Please try again.");
+                continue;
+            }
+            break;
+        }
+
+        Book book = new Book(name, author, year);
+        library.AddBook(book);
     }
     public void ReaderManage()
     {
