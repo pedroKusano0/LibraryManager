@@ -27,6 +27,7 @@ public class Library
                 Console.WriteLine($"Author: {book.BookAuthor}");
                 Console.WriteLine($"Year: {book.BookYear}");
                 Console.WriteLine($"Is available? {book.IsAvailable}");
+                Console.WriteLine("---------------------------------");
             }
         }
     }
@@ -82,6 +83,30 @@ public class Library
         loans.Add(loan);
         book.LoanBook();
         return true;
+    }
+    public void ListLoans()
+    {
+        if (loans.Count == 0)
+        {
+            Console.WriteLine("There is no active loans");
+        }
+        else
+        {
+            Console.WriteLine("======================");
+            Console.WriteLine("     ACTIVE LOANS     ");
+            Console.WriteLine("======================");
+            foreach (Loan loan in loans)
+            {
+                Console.WriteLine("----------------------------");
+                Console.WriteLine($"Book name: {loan.Book.BookName}");
+                Console.WriteLine($"Book Id: {loan.Book.BookId}");
+                Console.WriteLine($"Reader name: {loan.Reader.ReaderName}");
+                Console.WriteLine($"Reader Id: {loan.Reader.ReaderId}");
+                Console.WriteLine($"Loan Date: {loan.LoanDate}");
+                Console.WriteLine($"Loan Id: {loan.LoanId}");
+                Console.WriteLine("----------------------------");
+            }
+        }
     }
     public Reader? FindReaderById(int id)
     {
