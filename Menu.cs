@@ -77,7 +77,7 @@ public class Menu
             }
             else if (option == 4)
             {
-                
+                ReturnBook();
             }
             else if (option == 5)
             {   
