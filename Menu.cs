@@ -9,31 +9,38 @@ public class Menu
     }
     public void DisplayMenu()
     {
-        Console.WriteLine("=========================");
-        Console.WriteLine("     LIBRARY MANAGER     ");
-        Console.WriteLine("=========================");
-        Console.WriteLine("1- Books");
-        Console.WriteLine("2- Readers");
-        Console.WriteLine("3- Exit");
-        Console.Write("Select an option to manage: ");
-        
-        int option;
-        while (!int.TryParse(Console.ReadLine(), out option) || (option != 1 && option != 2 && option != 3))
+        while (true)
         {
-            Console.Write("Invalid option. Please enter 1, 2 or 3: ");
-        }
-        if (option == 1)
-        {
-            BookManage();
-        }
-        else if (option == 2)
-        {
-            ReaderManage();
-        }
-        else
-        {
-            Console.WriteLine("Exiting the program...");
-            return;
+            Console.WriteLine("=========================");
+            Console.WriteLine("     LIBRARY MANAGER     ");
+            Console.WriteLine("=========================");
+            Console.WriteLine("1- Books");
+            Console.WriteLine("2- Readers");
+            Console.WriteLine("3- Exit");
+            Console.Write("Select an option to manage: ");
+
+            int option;
+            while (!int.TryParse(Console.ReadLine(), out option) ||
+                (option != 1 && option != 2 && option != 3))
+            {
+                Console.Write("Invalid option. Please enter 1, 2 or 3: ");
+            }
+
+            if (option == 1)
+            {
+                BookManage();
+            }
+            else if (option == 2)
+            {
+                ReaderManage();
+            }
+            else
+            {
+                Console.WriteLine("Exiting the program...");
+                return;
+            }
+
+            Console.Clear();
         }
     }
     public void BookManage()
