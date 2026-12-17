@@ -39,7 +39,7 @@ LibraryManager/
 1. Clone the repository:
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/pedroKusano0/LibraryManager
    ```
 
 2. Navigate to the project directory:
