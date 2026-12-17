@@ -34,4 +34,24 @@ public class Library
     {
         readers.Add(reader);
     }
+    public void ListReaders()
+    {
+        if (readers.Count == 0)
+        {
+            Console.WriteLine("There is no registered readers.");
+        }
+        else
+        {
+            Console.WriteLine("============================");
+            Console.WriteLine("     REGISTERED READERS     ");
+            Console.WriteLine("============================");
+            foreach (Reader reader in readers)
+            {
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine($"Name: {reader.ReaderName}");
+                Console.WriteLine($"Age: {reader.ReaderAge}");
+                Console.WriteLine($"Id: {reader.ReaderId}");
+            }
+        }
+    }
 }
