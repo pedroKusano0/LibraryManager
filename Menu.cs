@@ -43,7 +43,7 @@ public class Menu
         Console.WriteLine("     BOOK MANAGEMENT     ");
         Console.WriteLine("=========================");
         Console.WriteLine("1- Register new book");
-        Console.WriteLine("2- List books");
+        Console.WriteLine("2- Manage books");
         Console.WriteLine("3- Loan book");
         Console.WriteLine("4- Return book");
         Console.WriteLine("5- Go back to menu");
@@ -125,7 +125,7 @@ public class Menu
         Console.WriteLine("     READER MANAGEMENT     ");
         Console.WriteLine("===========================");
         Console.WriteLine("1- Register new reader");
-        Console.WriteLine("2- Manage readers");
+        Console.WriteLine("2- Manager readers");
         Console.WriteLine("3- Exit");
         Console.Write("Select an option: ");
 
@@ -136,7 +136,25 @@ public class Menu
         }
         if (option == 1)
         {
-            
+            NewReader();
+
+            Console.Write("Press any key to go back to the menu. ");
+            Console.ReadKey();
+
+            ReaderManage();    
+        }
+        else if (option == 2)
+        {
+            library.ListReaders();
+
+            Console.Write("Press any key to go back to the menu. ");
+            Console.ReadKey();
+
+            ReaderManage();
+        }
+        else
+        {
+            DisplayMenu();
         }
     }
     public void NewReader()
