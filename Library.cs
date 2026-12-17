@@ -52,6 +52,7 @@ public class Library
                 Console.WriteLine($"Name: {reader.ReaderName}");
                 Console.WriteLine($"Age: {reader.ReaderAge}");
                 Console.WriteLine($"Id: {reader.ReaderId}");
+                Console.WriteLine("---------------------------------");
             }
         }
     }
@@ -76,7 +77,7 @@ public class Library
             Console.WriteLine("Book is not available.");
             return;
         }
-        
+
         Loan loan = new Loan(book, reader);
         loans.Add(loan);
         book.LoanBook();
