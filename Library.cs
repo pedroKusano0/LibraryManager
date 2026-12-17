@@ -82,4 +82,16 @@ public class Library
         loans.Add(loan);
         book.LoanBook();
     }
+    public Reader? FindReaderById(int id)
+    {
+        foreach (Reader reader in readers)
+        {
+            if (id == reader.ReaderId)
+            {
+                return reader;
+            }
+        }
+        
+        return null;
+    }
 }
