@@ -98,6 +98,7 @@ public class Library
         }
         
         loans.Remove(loanToRemove);
+        loanToRemove.Book.ReturnBook();
     }
     public void ListLoans()
     {
