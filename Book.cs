@@ -28,4 +28,8 @@ public class Book
         this.BookYear = year;
         this.BookId = nextId++;
     }
+    public void LoanBook()
+    {
+        IsAvailable = false;
+    }
 }
