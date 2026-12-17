@@ -32,4 +32,8 @@ public class Book
     {
         IsAvailable = false;
     }
-}
+    public void ReturnBook()
+    {
+        IsAvailable = true;
+    }
+}   
