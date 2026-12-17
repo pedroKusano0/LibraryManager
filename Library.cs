@@ -84,6 +84,21 @@ public class Library
         book.LoanBook();
         return true;
     }
+    public void RemoveLoan(int id)
+    {
+        Loan? loanToRemove = null;
+
+        foreach (Loan loan in loans)
+        {
+            if (loan.LoanId == id)
+            {
+                loanToRemove = loan;
+                break;
+            }
+        }
+        
+        loans.Remove(loanToRemove);
+    }
     public void ListLoans()
     {
         if (loans.Count == 0)
