@@ -68,19 +68,20 @@ public class Library
         
         return null;
     }
-    public void AddLoan(Book book, Reader reader)
+    public bool AddLoan(Book book, Reader reader)
     {
         ArgumentNullException.ThrowIfNull(book);
         ArgumentNullException.ThrowIfNull(reader);
         if (!book.IsAvailable)
         {
             Console.WriteLine("Book is not available.");
-            return;
+            return false;
         }
 
         Loan loan = new Loan(book, reader);
         loans.Add(loan);
         book.LoanBook();
+        return true;
     }
     public Reader? FindReaderById(int id)
     {
