@@ -108,6 +108,18 @@ public class Library
             }
         }
     }
+    public Loan? FindLoanById(int id)
+    {
+        foreach(Loan loan in loans)
+        {
+            if (id == loan.LoanId)
+            {
+                return loan;
+            }
+        }
+        
+        return null;
+    }
     public Reader? FindReaderById(int id)
     {
         foreach (Reader reader in readers)
