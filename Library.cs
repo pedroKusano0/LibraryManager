@@ -2,6 +2,7 @@ public class Library
 {
     private List<Book> books = new();
     private List<Reader> readers = new();
+    private List<Loan> loans = new();
 
     public void AddBook(Book book)
     {
@@ -65,5 +66,18 @@ public class Library
         }
         
         return null;
+    }
+    public void AddLoan(Book book, Reader reader)
+    {
+        if (!book.IsAvailable)
+        {
+            Console.WriteLine("Book is not available.");
+        }
+        else
+        {
+            Loan loan = new Loan(book, reader);
+            loans.Add(loan);
+            book.LoanBook();
+        }
     }
 }
