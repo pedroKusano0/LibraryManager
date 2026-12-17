@@ -1,6 +1,7 @@
 public class Library
 {
     private List<Book> books = new();
+    private List<Reader> readers = new();
 
     public void AddBook(Book book)
     {
@@ -27,5 +28,10 @@ public class Library
                 Console.WriteLine($"Is available? {book.IsAvailable}");
             }
         }
+    }
+
+    public void AddReader(Reader reader)
+    {
+        readers.Add(reader);
     }
 }
