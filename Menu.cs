@@ -36,43 +36,53 @@ public class Menu
             return;
         }
     }
-
     public void BookManage()
     {
-        Console.WriteLine("=========================");
-        Console.WriteLine("     BOOK MANAGEMENT     ");
-        Console.WriteLine("=========================");
-        Console.WriteLine("1- Register new book");
-        Console.WriteLine("2- Manage books");
-        Console.WriteLine("3- Loan book");
-        Console.WriteLine("4- Return book");
-        Console.WriteLine("5- Go back to menu");
-        Console.Write("Select an option: ");
-        
-        int option;
-        while (!int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 5)
+        while (true)
         {
-            Console.Write("Invalid option. Please select a valid option: ");
-        }
-        if (option == 1)
-        {
-            NewBook();
+            Console.WriteLine("=========================");
+            Console.WriteLine("     BOOK MANAGEMENT     ");
+            Console.WriteLine("=========================");
+            Console.WriteLine("1- Register new book");
+            Console.WriteLine("2- Manage books");
+            Console.WriteLine("3- Loan book");
+            Console.WriteLine("4- Return book");
+            Console.WriteLine("5- Go back to menu");
+            Console.Write("Select an option: ");
 
-            Console.Write("Press any key to go back to the menu. ");
+            int option;
+            while (!int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 5)
+            {
+                Console.Write("Invalid option. Please select a valid option: ");
+            }
+
+            if (option == 1)
+            {
+                NewBook();
+            }
+            else if (option == 2)
+            {
+                library.ListBooks();
+            }
+            else if (option == 3)
+            {
+                LoanBook();
+            }
+            else if (option == 4)
+            {
+
+            }
+            else if (option == 5)
+            {   
+                return;
+            }
+
+            Console.WriteLine("\nPress any key to continue.");
             Console.ReadKey();
-
-            BookManage();
-        }
-        else if (option == 2)
-        {
-            library.ListBooks();
-
-            Console.Write("Press any key to go back to the menu. ");
-            Console.ReadKey();
-
-            BookManage();
+            Console.Clear();
         }
     }
+
     public void NewBook()
     {
         Console.WriteLine("===========================");
@@ -117,6 +127,83 @@ public class Menu
         Book book = new Book(name, author, year);
         library.AddBook(book);
         Console.WriteLine("Book registered successfully.");
+    }
+    public void LoanBook()
+    {
+        Console.WriteLine("===================");
+        Console.WriteLine("     LOAN BOOK     ");
+        Console.WriteLine("===================");
+
+        Console.WriteLine("Books Available:");
+        library.ListBooks();
+
+        int bookId;
+
+        while (true)
+        {
+            Console.Write("Enter the ID of the book to be lent: ");
+
+            if (!int.TryParse(Console.ReadLine(), out bookId) || bookId < 1)
+            {
+                Console.WriteLine("Invalid ID. Try again.");
+                continue;
+            }
+
+            break;
+        }
+
+        Book? book = library.FindBookById(bookId);
+
+        if (book == null)
+        {
+            Console.WriteLine("Book not found.");
+            return;
+        }
+
+        if (!book.IsAvailable)
+        {
+            Console.WriteLine("This book is not available.");
+            return;
+        }
+
+        Console.WriteLine("Book found.");
+
+        Console.WriteLine("\nRegistered readers:");
+        library.ListReaders();
+
+        int readerId;
+
+        while (true)
+        {
+            Console.Write("Enter the ID of the reader who will be borrowing: ");
+
+            if (!int.TryParse(Console.ReadLine(), out readerId) || readerId < 1)
+            {
+                Console.WriteLine("Invalid ID. Try again.");
+                continue;
+            }
+
+            break;
+        }
+
+        Reader? reader = library.FindReaderById(readerId);
+
+        if (reader == null)
+        {
+            Console.WriteLine("Reader not found.");
+            return;
+        }
+
+        bool success = library.AddLoan(book, reader);
+
+        if (success)
+        {
+            Console.WriteLine("Loan successfully processed.");
+        }
+        else
+        {
+            Console.WriteLine("Unable to process the loan.");
+        }
     }
 
     public void ReaderManage()
