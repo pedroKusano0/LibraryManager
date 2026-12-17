@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 public class Menu
 {
     public void DisplayMenu()
@@ -60,7 +58,7 @@ public class Menu
         Console.Write("Select an option: ");
 
         int option;
-        while (int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 3)
+        while (!int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 3)
         {
             Console.WriteLine("Invalid option. Please select a valid option: ");
         }
