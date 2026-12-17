@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 public class Menu
 {
     private Library library;
@@ -40,10 +42,10 @@ public class Menu
         Console.WriteLine("     BOOK MANAGEMENT     ");
         Console.WriteLine("=========================");
         Console.WriteLine("1- Register new book");
-        Console.WriteLine("2- Check available books");
+        Console.WriteLine("2- List books");
         Console.WriteLine("3- Loan book");
-        Console.WriteLine("4- Check book return");
-        Console.WriteLine("5- Exit");
+        Console.WriteLine("4- Return book");
+        Console.WriteLine("5- Go back to menu");
         Console.Write("Select an option: ");
         
         int option;
@@ -54,6 +56,20 @@ public class Menu
         if (option == 1)
         {
             NewBook();
+
+            Console.Write("Press any key to go back to the menu. ");
+            Console.ReadKey();
+
+            BookManage();
+        }
+        else if (option == 2)
+        {
+            library.ListBooks();
+
+            Console.Write("Press any key to go back to the menu. ");
+            Console.ReadKey();
+
+            BookManage();
         }
     }
     public void NewBook()
@@ -88,7 +104,7 @@ public class Menu
         int year;
         while (true)
         {
-            Console.WriteLine("Enter the year of the book");
+            Console.Write("Enter the year of the book: ");
             if (!int.TryParse(Console.ReadLine(), out year) || year < 1 || year > 2027)
             {
                 Console.WriteLine("Invalid year. Please try again.");
@@ -99,6 +115,7 @@ public class Menu
 
         Book book = new Book(name, author, year);
         library.AddBook(book);
+        Console.WriteLine("Book registered successfully.");
     }
     public void ReaderManage()
     {
