@@ -215,40 +215,38 @@ public class Menu
 
     public void ReaderManage()
     {
-        Console.WriteLine("===========================");
-        Console.WriteLine("     READER MANAGEMENT     ");
-        Console.WriteLine("===========================");
-        Console.WriteLine("1- Register new reader");
-        Console.WriteLine("2- Manager readers");
-        Console.WriteLine("3- Go back to the menu");
-        Console.Write("Select an option: ");
-
-        int option;
-        while (!int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 3)
+        while (true)
         {
-            Console.WriteLine("Invalid option. Please select a valid option: ");
-        }
-        if (option == 1)
-        {
-            NewReader();
+            Console.WriteLine("===========================");
+            Console.WriteLine("     READER MANAGEMENT     ");
+            Console.WriteLine("===========================");
+            Console.WriteLine("1- Register new reader");
+            Console.WriteLine("2- Manage readers");
+            Console.WriteLine("3- Go back to menu");
+            Console.Write("Select an option: ");
 
-            Console.Write("Press any key to go back to the menu. ");
+            int option;
+            while (!int.TryParse(Console.ReadLine(), out option) || option < 1 || option > 3)
+            {
+                Console.Write("Invalid option. Please select a valid option: ");
+            }
+
+            if (option == 1)
+            {
+                NewReader();
+            }
+            else if (option == 2)
+            {
+                library.ListReaders();
+            }
+            else if (option == 3)
+            {
+                return;
+            }
+
+            Console.WriteLine("\nPress any key to continue.");
             Console.ReadKey();
-
-            ReaderManage();    
-        }
-        else if (option == 2)
-        {
-            library.ListReaders();
-
-            Console.Write("Press any key to go back to the menu. ");
-            Console.ReadKey();
-
-            ReaderManage();
-        }
-        else
-        {
-            DisplayMenu();
+            Console.Clear();
         }
     }
     public void NewReader()
