@@ -54,4 +54,16 @@ public class Library
             }
         }
     }
+    public Book? FindBookById(int id)
+    {
+        foreach (Book book in books)
+        {
+            if (id == book.BookId)
+            {
+                return book;
+            }
+        }
+        
+        return null;
+    }
 }
